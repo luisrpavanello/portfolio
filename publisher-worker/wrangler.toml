@@ -1,0 +1,9 @@
+name = "portfolio-profile-publisher"
+main = "src/index.js"
+compatibility_date = "2026-12-02"
+
+[vars]
+GITHUB_REPOSITORY = "luisrpavanello/portfolio"
+GITHUB_BRANCH = "main"
+# Comma-separated trusted origins, for example:
+# ALLOWED_ORIGINS = "https://resume.example.com,http://127.0.0.1:4187"

@@ -1,0 +1,4 @@
+# Never commit a real value in this file. Configure these as Cloudflare Worker secrets.
+GITHUB_TOKEN=
+UPDATE_SECRET=
+# Set ALLOWED_ORIGINS in wrangler.toml or as a Worker variable.
