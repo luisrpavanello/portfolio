@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Award, Briefcase, GraduationCap } from 'lucide-react';
 import SectionTitle from '../components/SectionTitle';
 import { resumeProfile } from '../data/resumeProfile';
+import { certifications, education } from '../data/credentials';
 
 const portfolioStorageKey = 'luis-portfolio-resume-v1';
 
@@ -101,14 +102,14 @@ const Resume = () => {
           Education & Certifications
         </h3>
         <TimelineItem
-          year={profile.education.period}
-          title={profile.education.title}
-          organization={profile.education.institution}
+          year={education.period}
+          title={education.title}
+          organization={education.institution}
           description=""
           icon={<GraduationCap size={20} />}
         />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {profile.certifications.slice(0, 8).map((item) => (
+          {certifications.map((item) => (
             <article key={item.title} className="bg-dark-gray border border-white/8 rounded-lg p-4">
               <Award className="text-silver mb-3" size={18} />
               <h4 className="font-semibold leading-snug">{item.title}</h4>
