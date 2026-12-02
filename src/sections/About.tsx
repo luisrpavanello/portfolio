@@ -1,26 +1,32 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Code, Languages, User } from 'lucide-react';
 import SectionTitle from '../components/SectionTitle';
+import { resumeProfile } from '../data/resumeProfile';
+
+const portfolioStorageKey = 'luis-portfolio-resume-v1';
+
+function getSharedSkills(): string[] | null {
+  try {
+    const profile = JSON.parse(window.localStorage.getItem(portfolioStorageKey) ?? 'null');
+    return Array.isArray(profile?.skills) ? profile.skills : null;
+  } catch {
+    return null;
+  }
+}
 
 const About = () => {
-  const skillGroups = [
-    {
-      title: 'Frontend',
-      items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'AngularJS', 'Vue.js', 'React Native', 'HTML', 'CSS', 'Tailwind CSS']
-    },
-    {
-      title: 'Backend',
-      items: ['PHP', 'Laravel', 'Python', 'Django', 'Node.js', 'Express', 'Flask', 'REST APIs', 'JWT']
-    },
-    {
-      title: 'Data & Delivery',
-      items: ['PostgreSQL', 'MySQL', 'MariaDB', 'MongoDB', 'Docker', 'Git', 'PHPUnit', 'PHPStan', 'CI/CD basics', 'Agile collaboration', 'DevOps fundamentals']
-    },
-    {
-      title: 'Additional Technologies',
-      items: ['Livewire', 'Blade', 'Bootstrap', 'jQuery', 'DataTables', 'Chart.js', 'Svelte', 'Ruby', 'Mongoose']
-    }
-  ];
+  const [sharedSkills, setSharedSkills] = useState<string[] | null>(() => getSharedSkills());
+  const skillGroups = [{ title: 'Core skills', items: sharedSkills ?? resumeProfile.skills }];
+
+  useEffect(() => {
+    const refreshSkills = () => setSharedSkills(getSharedSkills());
+    window.addEventListener('storage', refreshSkills);
+    window.addEventListener('resume-profile-synced', refreshSkills);
+    return () => {
+      window.removeEventListener('storage', refreshSkills);
+      window.removeEventListener('resume-profile-synced', refreshSkills);
+    };
+  }, []);
 
   const workingStyle = [
     'Translate business requirements into dependable product features',
