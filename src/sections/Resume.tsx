@@ -71,7 +71,7 @@ const Resume = () => {
           Work Experience
         </h3>
         <div className="space-y-8">
-          {profile.experience.filter((item) => Number(item.period.match(/\d{4}/)?.[0] ?? 0) >= 2020).map((item) => (
+          {profile.experience.map((item) => (
             <TimelineItem
               key={`${item.company}-${item.period}`}
               year={item.period}
