@@ -12,8 +12,6 @@ const outputFile = resolve(resumeDirectory, 'portfolio/src/data/resumeProfile.ts
 const outputJsonFile = resolve(resumeDirectory, 'portfolio/public/profile.json');
 const outputPdfFile = resolve(resumeDirectory, 'portfolio/public/pdf/resume.pdf');
 const require = createRequire(import.meta.url);
-const pdfjsLib = require(resolve(resumeDirectory, 'vendor/pdf.min.js'));
-pdfjsLib.GlobalWorkerOptions.workerSrc = resolve(resumeDirectory, 'vendor/pdf.worker.min.js');
 
 try {
   await stat(resumeFile);
@@ -22,6 +20,9 @@ try {
   console.warn('Resume source files are not available in this checkout; using the committed portfolio profile.');
   process.exit(0);
 }
+
+const pdfjsLib = require(resolve(resumeDirectory, 'vendor/pdf.min.js'));
+pdfjsLib.GlobalWorkerOptions.workerSrc = resolve(resumeDirectory, 'vendor/pdf.worker.min.js');
 
 function readObjectLiteral(source, name) {
   const declaration = `const ${name}=`;
