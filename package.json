@@ -5,7 +5,9 @@
   "type": "module",
   "homepage": "https://luisrpavanello.github.io/portfolio/",
   "scripts": {
-    "dev": "vite",
+    "dev": "npm run sync:resume && vite",
+    "sync:resume": "node scripts/sync-resume-profile.mjs",
+    "prebuild": "npm run sync:resume",
     "build": "vite build",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"
