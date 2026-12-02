@@ -35,9 +35,8 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git fetch origin gh-pages
           git switch --orphan gh-pages
-          git rm -rf .
+          git rm -rf . || true
           cp -R dist/. .
           touch .nojekyll
           git add --all
